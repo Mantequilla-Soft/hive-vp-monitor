@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Mantequilla-Soft Brand Colors */
+  --mantequilla-gold: #f59e0b;
+  --mantequilla-gold-light: #fbbf24;
+  --mantequilla-gold-dark: #d97706;
+  --hive-red: #e11d48;
+
+  /* Light mode */
+  --background: #fafafa;
+  --foreground: #0a0a0a;
+  --card-bg: #ffffff;
+  --border: #e5e7eb;
+  --muted: #f3f4f6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark mode - Mantequilla style */
+    --background: #0a0a0a;
+    --foreground: #fafafa;
+    --card-bg: #171717;
+    --border: #262626;
+    --muted: #1f1f1f;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+}
+
+/* Butter gradient for headers */
+.butter-gradient {
+  background: linear-gradient(135deg, var(--mantequilla-gold-light) 0%, var(--mantequilla-gold-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glassmorphism card effect */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (prefers-color-scheme: light) {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Animated background accent */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.accent-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
